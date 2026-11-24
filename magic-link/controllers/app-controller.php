@@ -95,7 +95,7 @@ class DT_33_App_Controller {
     public function get_meeting( WP_REST_Request $request ) {
         $meeting = $this->meetings->find( $request->get_param( 'meeting_id' ) );
         if ( !$meeting ) {
-            new WP_Error( 'no_posts', 'Meeting not found.', [ 'status' => 404 ] );
+            return new WP_Error( 'no_posts', 'Meeting not found.', [ 'status' => 404 ] );
         }
 
         $previous_meeting = $this->meetings->previous( $meeting );
