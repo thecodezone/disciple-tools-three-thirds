@@ -138,6 +138,9 @@ class DT_33_Meetings_Repository {
      */
     public function find( $id ) {
         $post = DT_Posts::get_post( DT_33_Meeting_Type::POST_TYPE, (int) $id, true );
+        if ( is_wp_error( $post ) ) {
+            return null;
+        }
         if ( $post['three_thirds_previous_meetings'] ) {
             $post['three_thirds_previous_meetings'] = array_map(function( $previous ) {
                 return DT_Posts::get_post( DT_33_Meeting_Type::POST_TYPE, (int) $previous['ID'], true );
